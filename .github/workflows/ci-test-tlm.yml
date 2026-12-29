@@ -36,7 +36,7 @@ jobs:
           echo "CLEANLAB_API_BASE_URL=${{ secrets.CLEANLAB_API_BASE_URL }}" >> $GITHUB_ENV
         shell: bash
       - name: Cleanlab login
-        run:  cleanlab login --key "${{ secrets.CLEANLAB_STUDIO_CI_API_KEY }}"
+        run:  cleanlab login --key "${{ secrets.CLEANLAB_STUDIO_CI_API_KEY }}" || true
       - name: Run tests
         run: |
           pytest tests/tlm/ --ignore=tests/tlm/test_properties.py --verbose
@@ -77,7 +77,7 @@ jobs:
           echo "CLEANLAB_API_BASE_URL=${{ secrets.CLEANLAB_API_BASE_URL }}" >> $GITHUB_ENV
         shell: bash
       - name: Cleanlab login
-        run:  cleanlab login --key "${{ secrets.CLEANLAB_STUDIO_CI_API_KEY }}"
+        run:  cleanlab login --key "${{ secrets.CLEANLAB_STUDIO_CI_API_KEY }}" || true
       - name: Run tests
         run: |
           pytest -n auto tests/tlm/test_properties.py --verbose
